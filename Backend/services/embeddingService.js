@@ -1,16 +1,17 @@
-import OpenAI from "openai";
+import "dotenv/config";
+import { GoogleGenAI } from "@google/genai";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+const genAI = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
 });
 
 const embeddingService = async (text) => {
-  const response = await openai.embeddings.create({
-    model: "text-embedding-3-small",
-    input: text,
+  const response = await genAI.models.embedContent({
+    model: "gemini-embedding-001",
+    contents: text,
   });
 
-  return response.data[0].embedding;
+  return response.embeddings[0].values;
 };
 
 export default embeddingService;
