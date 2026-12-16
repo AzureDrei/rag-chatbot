@@ -73,7 +73,16 @@ const ragService = async (question) => {
     console.log(chunk);
   });
 
-  return document;
-};
+  const embeddings = await embeddingService(chunks);
 
+  console.log("Generated embeddings:", embeddings.length);
+  console.log("Vector dimensions:", embeddings[0].length);
+
+  return {
+    message: "Document embeddings generated successfully!",
+    totalChunks: chunks.length,
+    totalEmbeddings: embeddings.length,
+    vectorDimensions: embeddings[0].length,
+  };
+};
 export default ragService;

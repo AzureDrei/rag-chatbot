@@ -5,13 +5,13 @@ const genAI = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
-const embeddingService = async (text) => {
+const embeddingService = async (texts) => {
   const response = await genAI.models.embedContent({
     model: "gemini-embedding-001",
-    contents: text,
+    contents: texts,
   });
 
-  return response.embeddings[0].values;
+  return response.embeddings.map((item) => item.values);
 };
 
 export default embeddingService;
