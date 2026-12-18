@@ -37,4 +37,14 @@ const vectorStore = async (chunks, embeddings) => {
   };
 };
 
+//5. VectorSearch
+const searchDocuments = async (table, questionEmbedding) => {
+  const results = await table
+    .vectorSearch(questionEmbedding)
+    .limit(3)
+    .toArray();
+
+  return results;
+};
+
 export default vectorStore;
